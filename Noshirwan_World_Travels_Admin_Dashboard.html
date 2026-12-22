@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Noshirwan World Travels and Tours</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Arabic / Noto Nastaliq Urdu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0A0A0A',
+                            dark: '#111111',
+                            white: '#FFFFFF',
+                            light: '#F8F9FA',
+                            green: '#15803D',
+                            greenHover: '#16A34A',
+                        }
+                    },
+                    fontFamily: {
+                        urdu: ['"Noto Sans Arabic"', '"Noto Nastaliq Urdu"', 'Inter', 'sans-serif'],
+                        en: ['Inter', '"Noto Sans Arabic"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #0A0A0A;
+        }
+        html[lang="en"] body {
+            font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F9FA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #15803D;
+            border-radius: 9999px;
+        }
+        /* Smooth Modal Animation */
+        @keyframes modalFade {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-animate {
+            animation: modalFade 0.18s ease-out forwards;
+        }
+    </style>
+</head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://xfpigfudjyftgfqunnoo.supabase.co/rest/v1/';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmcGlnZnVkanlmdGdmcXVubm9vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NjE2MDAsImV4cCI6MjExMzUzNzYwMH0.qDQ8UjHILx0cv6T5jUZjWYSfXiBV-TwjfF5t2kMjzRw';
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
+<body class="antialiased selection:bg-brand-green selection:text-white min-h-screen flex flex-col lg:flex-row">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-black/60 z-40 lg:hidden backdrop-blur-xs"></div>
+
+    <!-- 1. SIDEBAR NAVIGATION (Black Theme) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 z-50 h-screen w-72 bg-brand-black text-white flex flex-col justify-between border-l lg:border-l border-white/10 transition-transform duration-200 translate-x-full lg:translate-x-0 ltr:-translate-x-full ltr:lg:translate-x-0 ltr:border-l-0 ltr:border-r">
+        <div class="flex flex-col flex-1 overflow-y-auto">
+            <!-- Brand Header -->
+            <div class="p-6 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-brand-green flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                        NW
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-extrabold text-sm tracking-wide text-white">Noshirwan World</span>
+                        <span class="block text-[11px] text-green-400 font-medium" data-i18n="admin_sub">ایڈمن پورٹل و CRM</span>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="p-4 space-y-2 flex-1">
+                <button onclick="switchView('overview')" id="nav-overview" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-brand-green text-white transition cursor-pointer">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                    <span data-i18n="nav_overview">اوورویو (KPIs)</span>
+                </button>
+
+                <button onclick="switchView('leads')" id="nav-leads" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/10 hover:text-white transition cursor-pointer">
+                    <i class="fa-solid fa-users w-5 text-center"></i>
+                    <span data-i18n="nav_leads">لیڈز اور بکنگز (CRM)</span>
+                    <span id="sidebarLeadsBadge" class="mr-auto ltr:mr-0 ltr:ml-auto bg-white/15 text-green-400 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                </button>
+
+                <button onclick="switchView('diaries')" id="nav-diaries" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/10 hover:text-white transition cursor-pointer">
+                    <i class="fa-solid fa-book-open-reader w-5 text-center"></i>
+                    <span data-i18n="nav_diaries">ایجنٹ ڈائریز مینیجر</span>
+                </button>
+
+                <button onclick="switchView('settings')" id="nav-settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/10 hover:text-white transition cursor-pointer">
+                    <i class="fa-solid fa-sliders w-5 text-center"></i>
+                    <span data-i18n="nav_settings">سیٹنگز اور ایکسپورٹ</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Bottom Agency Card -->
+        <div class="p-4 border-t border-white/10">
+            <div class="bg-brand-dark border border-white/10 rounded-xl p-3.5 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-brand-green/20 text-green-400 flex items-center justify-center font-bold text-sm">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="text-xs leading-snug">
+                    <div class="font-bold text-white" data-i18n="role_title">سپر ایڈمن پینل</div>
+                    <div class="text-gray-400">LocalStorage Active</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 2. MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top Header -->
+        <header class="sticky top-0 z-30 bg-white border-b border-gray-200 px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl border border-gray-300 hover:bg-brand-black hover:text-white transition cursor-pointer">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h1 id="pageTitle" class="text-lg sm:text-xl font-extrabold text-brand-black" data-i18n="nav_overview">اوورویو (KPIs)</h1>
+                    <p class="text-xs text-gray-500 hidden sm:block">Noshirwan World Travels and Tours</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Export CSV Quick Button -->
+                <button onclick="exportLeadsToCSV()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-brand-black text-brand-black hover:bg-brand-black hover:text-white text-xs font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-file-csv text-brand-green"></i>
+                    <span data-i18n="btn_export">CSV ایکسپورٹ</span>
+                </button>
+
+                <!-- RTL Urdu / LTR English Toggle -->
+                <button id="langToggle" onclick="toggleLanguage()" class="px-3.5 py-2 rounded-xl bg-brand-black text-white hover:bg-brand-green text-xs font-bold transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-globe text-green-400"></i>
+                    <span id="langLabel">English</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Views Container -->
+        <main class="p-4 sm:p-6 lg:p-8 flex-1 space-y-6 max-w-7xl w-full mx-auto">
+
+            <!-- VIEW 1: OVERVIEW (KPIs) -->
+            <section id="view-overview" class="view-section space-y-6">
+                <!-- KPI Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
+                    <!-- Total Active Leads -->
+                    <div class="bg-white rounded-2xl border-2 border-brand-black/10 p-6 shadow-sm flex items-center justify-between hover:border-brand-green transition">
+                        <div class="space-y-1">
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider" data-i18n="kpi_active">کل فعال لیڈز</p>
+                            <h3 id="kpiActiveLeads" class="text-3xl font-extrabold text-brand-black">0</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-black text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+
+                    <!-- Confirmed Bookings -->
+                    <div class="bg-white rounded-2xl border-2 border-brand-green/40 p-6 shadow-sm flex items-center justify-between hover:border-brand-green transition">
+                        <div class="space-y-1">
+                            <p class="text-xs font-bold text-brand-green uppercase tracking-wider" data-i18n="kpi_confirmed">کنفرم بکنگز</p>
+                            <h3 id="kpiConfirmed" class="text-3xl font-extrabold text-brand-green">0</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-green text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                    </div>
+
+                    <!-- Pending Quotes -->
+                    <div class="bg-white rounded-2xl border-2 border-brand-black/10 p-6 shadow-sm flex items-center justify-between hover:border-brand-green transition">
+                        <div class="space-y-1">
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider" data-i18n="kpi_pending">زیرِ التواء کوٹیشنز</p>
+                            <h3 id="kpiPending" class="text-3xl font-extrabold text-brand-black">0</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-gray-100 text-brand-black flex items-center justify-center text-xl border border-gray-200">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                    </div>
+
+                    <!-- Total Estimated Revenue -->
+                    <div class="bg-brand-black text-white rounded-2xl border-2 border-brand-black p-6 shadow-lg flex items-center justify-between">
+                        <div class="space-y-1">
+                            <p class="text-xs font-bold text-green-400 uppercase tracking-wider" data-i18n="kpi_revenue">تخمینی کل ریونیو (PKR)</p>
+                            <h3 id="kpiRevenue" class="text-2xl sm:text-3xl font-extrabold text-white">0</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-green/20 text-green-400 flex items-center justify-center text-xl border border-brand-green/40">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions & Recent Activity Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Recent Activity List -->
+                    <div class="lg:col-span-8 bg-white rounded-2xl border-2 border-brand-black/10 shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+                            <h3 class="font-bold text-brand-black flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-brand-green"></i>
+                                <span data-i18n="recent_activity">حالیہ سرگرمیاں اور لیڈز</span>
+                            </h3>
+                            <button onclick="switchView('leads')" class="text-xs font-bold text-brand-green hover:underline cursor-pointer" data-i18n="view_all">سب دیکھیں</button>
+                        </div>
+                        <div id="recentActivityList" class="divide-y divide-gray-100">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Panel -->
+                    <div class="lg:col-span-4 bg-brand-black text-white rounded-2xl p-6 shadow-lg space-y-4 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <h3 class="font-bold text-lg text-green-400" data-i18n="quick_actions">فوری اقدامات</h3>
+                            <button onclick="openLeadModal()" class="w-full bg-brand-green hover:bg-brand-greenHover text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i class="fa-solid fa-user-plus"></i>
+                                <span data-i18n="btn_add_lead">نئی لیڈ شامل کریں</span>
+                            </button>
+                            <button onclick="openDiaryModal()" class="w-full bg-white hover:bg-gray-100 text-brand-black font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i class="fa-solid fa-pen-nib text-brand-green"></i>
+                                <span data-i18n="btn_add_diary">نئی ایجنٹ ڈائری لکھیں</span>
+                            </button>
+                            <button onclick="exportLeadsToCSV()" class="w-full bg-white/10 hover:bg-white/20 text-white border border-white/15 font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
+                                <i class="fa-solid fa-download text-green-400"></i>
+                                <span data-i18n="btn_export">CSV ایکسپورٹ کریں</span>
+                            </button>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 text-xs text-gray-400">
+                            <i class="fa-solid fa-circle-info text-green-400"></i>
+                            <span data-i18n="storage_note">آپ کی تمام تبدیلیاں خودکار طور پر براؤزر میں محفوظ ہو رہی ہیں۔</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: LEADS & BOOKINGS (CRM) -->
+            <section id="view-leads" class="view-section hidden space-y-6">
+                <!-- Controls Bar -->
+                <div class="bg-white rounded-2xl border-2 border-brand-black/10 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
+                        <!-- Search -->
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute top-3.5 right-3.5 ltr:right-auto ltr:left-3.5 text-gray-400 text-sm"></i>
+                            <input type="text" id="searchLeads" oninput="renderLeads()" placeholder="نام یا فون نمبر تلاش کریں..." class="w-full pr-10 pl-3 ltr:pl-10 ltr:pr-3 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                        </div>
+
+                        <!-- Filter by Status -->
+                        <select id="filterStatus" onchange="renderLeads()" class="px-3 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm bg-white font-medium">
+                            <option value="all" data-i18n="filter_all_status">تمام اسٹیٹس</option>
+                            <option value="New">New</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="Quoted">Quoted</option>
+                            <option value="Confirmed">Confirmed</option>
+                        </select>
+
+                        <!-- Filter by Service -->
+                        <select id="filterService" onchange="renderLeads()" class="px-3 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm bg-white font-medium">
+                            <option value="all" data-i18n="filter_all_service">تمام سروسز</option>
+                            <option value="Umrah Custom Package">Umrah Custom Package</option>
+                            <option value="Business Tour">Business Tour</option>
+                            <option value="Visit Visa">Visit Visa</option>
+                            <option value="Consultation">Consultation</option>
+                        </select>
+                    </div>
+
+                    <button onclick="openLeadModal()" class="bg-brand-green hover:bg-brand-greenHover text-white font-bold px-5 py-2.5 rounded-xl flex items-center justify-center gap-2 transition shadow-sm cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-plus"></i>
+                        <span data-i18n="btn_add_lead">نئی لیڈ شامل کریں</span>
+                    </button>
+                </div>
+
+                <!-- CRM Table Card -->
+                <div class="bg-white rounded-2xl border-2 border-brand-black/10 shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-start">
+                            <thead class="bg-brand-black text-white text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-5 py-4 text-start" data-i18n="th_name">نام اور شہر</th>
+                                    <th class="px-5 py-4 text-start" data-i18n="th_phone">واٹس ایپ / فون</th>
+                                    <th class="px-5 py-4 text-start" data-i18n="th_service">سروس</th>
+                                    <th class="px-5 py-4 text-start" data-i18n="th_budget">تفصیلات اور بجٹ (PKR)</th>
+                                    <th class="px-5 py-4 text-start" data-i18n="th_status">اسٹیٹس</th>
+                                    <th class="px-5 py-4 text-center" data-i18n="th_actions">اقدامات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leadsTableBody" class="divide-y divide-gray-200">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="emptyLeadsMsg" class="hidden p-10 text-center text-gray-500 text-sm">
+                        <i class="fa-solid fa-folder-open text-3xl mb-2 text-gray-300"></i>
+                        <p data-i18n="no_leads">کوئی لیڈ نہیں ملی۔</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: AGENT DIARIES & TRAVEL HISTORY MANAGER -->
+            <section id="view-diaries" class="view-section hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border-2 border-brand-black/10 shadow-sm">
+                    <div>
+                        <h2 class="text-xl font-extrabold text-brand-black" data-i18n="diaries_heading">ایجنٹ ڈائریز اور ٹریول ہسٹری</h2>
+                        <p class="text-xs text-gray-500" data-i18n="diaries_sub">ہوٹل معائنہ، گروپ ٹورز اور فیلڈ رپورٹس کا ریکارڈ یہاں مینیج کریں۔</p>
+                    </div>
+                    <button onclick="openDiaryModal()" class="bg-brand-green hover:bg-brand-greenHover text-white font-bold px-5 py-2.5 rounded-xl flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-plus"></i>
+                        <span data-i18n="btn_add_diary">نئی ڈائری انٹری</span>
+                    </button>
+                </div>
+
+                <div id="diariesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- VIEW 4: SETTINGS & EXPORT -->
+            <section id="view-settings" class="view-section hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl border-2 border-brand-black/10 p-6 shadow-sm space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-green/10 text-brand-green flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-file-csv"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-brand-black" data-i18n="set_export_title">لیڈز ڈیٹا ایکسپورٹ (CSV)</h3>
+                        <p class="text-sm text-gray-600" data-i18n="set_export_desc">تمام موجودہ لیڈز اور بکنگز کو Excel/Google Sheets کے لیے CSV فائل کے طور پر ڈاؤن لوڈ کریں۔</p>
+                        <button onclick="exportLeadsToCSV()" class="bg-brand-black hover:bg-brand-green text-white font-bold px-5 py-3 rounded-xl flex items-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-download"></i>
+                            <span data-i18n="btn_export">CSV ڈاؤن لوڈ کریں</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border-2 border-brand-black/10 p-6 shadow-sm space-y-4">
+                        <div class="w-12 h-12 rounded-xl bg-gray-100 text-brand-black flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-brand-black" data-i18n="set_reset_title">ڈیمو ڈیٹا ری سیٹ کریں</h3>
+                        <p class="text-sm text-gray-600" data-i18n="set_reset_desc">اگر آپ ابتدائی سیمپل لیڈز اور ایجنٹ ڈائریز بحال کرنا چاہتے ہیں تو یہاں کلک کریں۔</p>
+                        <button onclick="resetDemoData()" class="border-2 border-brand-black text-brand-black hover:bg-brand-black hover:text-white font-bold px-5 py-3 rounded-xl flex items-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span data-i18n="btn_reset">ڈیفالٹ ڈیٹا بحال کریں</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL 1: ADD NEW LEAD -->
+    <div id="leadModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="modal-animate bg-white text-brand-black rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-brand-green space-y-5 relative">
+            <button onclick="closeLeadModal()" class="absolute top-4 left-4 ltr:left-auto ltr:right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-brand-black hover:text-white flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-extrabold" data-i18n="modal_lead_title">نئی لیڈ شامل کریں</h3>
+            <form id="leadForm" onsubmit="saveNewLead(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="lbl_name">کسٹمر کا نام</label>
+                        <input type="text" id="newLeadName" required placeholder="محمد عثمان" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="lbl_city">شہر</label>
+                        <input type="text" id="newLeadCity" required placeholder="Rawalpindi" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="lbl_phone">فون / واٹس ایپ</label>
+                        <input type="tel" id="newLeadPhone" required placeholder="923001234567" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="lbl_service">سروس</label>
+                        <select id="newLeadService" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm bg-white">
+                            <option value="Umrah Custom Package">Umrah Custom Package</option>
+                            <option value="Business Tour">Business Tour</option>
+                            <option value="Visit Visa">Visit Visa</option>
+                            <option value="Consultation">Consultation</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="lbl_budget">تخمینی بجٹ (PKR)</label>
+                        <input type="number" id="newLeadBudget" required min="0" placeholder="450000" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="lbl_status">اسٹیٹس</label>
+                        <select id="newLeadStatus" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm bg-white">
+                            <option value="New">New</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="Quoted">Quoted</option>
+                            <option value="Confirmed">Confirmed</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1" data-i18n="lbl_details">پیکیج کی تفصیلات</label>
+                    <input type="text" id="newLeadDetails" required placeholder="10 Days, 4-Star Hotel, 2 Adults" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeLeadModal()" class="px-5 py-2.5 rounded-xl border-2 border-gray-300 font-bold text-sm hover:border-brand-black cursor-pointer" data-i18n="btn_cancel">منسوخ</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-green hover:bg-brand-greenHover text-white font-bold text-sm cursor-pointer" data-i18n="btn_save">محفوظ کریں</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ADD AGENT DIARY ENTRY -->
+    <div id="diaryModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="modal-animate bg-white text-brand-black rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-brand-green space-y-5 relative">
+            <button onclick="closeDiaryModal()" class="absolute top-4 left-4 ltr:left-auto ltr:right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-brand-black hover:text-white flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-extrabold" data-i18n="modal_diary_title">نئی ایجنٹ ڈائری انٹری</h3>
+            <form id="diaryForm" onsubmit="saveNewDiary(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold mb-1" data-i18n="lbl_title">عنوان (Title)</label>
+                    <input type="text" id="newDiaryTitle" required placeholder="مکہ 4 اسٹار ہوٹل کا معائنہ" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="lbl_agent">ایجنٹ کا نام</label>
+                        <input type="text" id="newDiaryAgent" required placeholder="احمد رضا" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="lbl_category">کیٹیگری</label>
+                        <select id="newDiaryCategory" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm bg-white">
+                            <option value="Hotel Inspection">Hotel Inspection</option>
+                            <option value="Group Tour">Group Tour</option>
+                            <option value="Field Report">Field Report</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="lbl_location">مقام (Location)</label>
+                        <input type="text" id="newDiaryLocation" required placeholder="Makkah, KSA" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1" data-i18n="lbl_date">تاریخ</label>
+                        <input type="date" id="newDiaryDate" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1" data-i18n="lbl_summary">خلاصہ (Summary)</label>
+                    <textarea id="newDiarySummary" required rows="3" placeholder="سفر اور معائنے کی مختصر تفصیلات..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeDiaryModal()" class="px-5 py-2.5 rounded-xl border-2 border-gray-300 font-bold text-sm hover:border-brand-black cursor-pointer" data-i18n="btn_cancel">منسوخ</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-green hover:bg-brand-greenHover text-white font-bold text-sm cursor-pointer" data-i18n="btn_save">محفوظ کریں</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION (Replaces alert()) -->
+    <div id="toast" class="hidden fixed bottom-6 left-6 ltr:left-auto ltr:right-6 z-50 bg-brand-black text-white px-5 py-3 rounded-xl shadow-2xl border-r-4 ltr:border-r-0 ltr:border-l-4 border-brand-green text-sm font-bold flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toastMsg">Saved!</span>
+    </div>
+
+    <!-- APPLICATION SCRIPT -->
+    <script>
+        const STORAGE_LEADS_KEY = 'nw_admin_leads_v1';
+        const STORAGE_DIARIES_KEY = 'nw_admin_diaries_v1';
+
+        let currentLang = 'ur';
+        let currentView = 'overview';
+
+        // Default realistic sample leads
+        const defaultLeads = [
+            {
+                id: 'LD-101',
+                name: 'Tariq Mahmood',
+                city: 'Islamabad',
+                phone: '923005112233',
+                service: 'Umrah Custom Package',
+                details: '14 Days, 5-Star Clock Tower, 3 Adults',
+                budget: 1450000,
+                status: 'Confirmed',
+                date: '2026-12-20'
+            },
+            {
+                id: 'LD-102',
+                name: 'Sadia Kamran',
+                city: 'Rawalpindi',
+                phone: '923335449988',
+                service: 'Umrah Custom Package',
+                details: '10 Days, Standard 4-Star, Quad Room (4)',
+                budget: 780000,
+                status: 'Quoted',
+                date: '2026-12-21'
+            },
+            {
+                id: 'LD-103',
+                name: 'Faisal Nadeem',
+                city: 'Lahore',
+                phone: '923214567890',
+                service: 'Business Tour',
+                details: 'Dubai Expo Delegation (5 Executives)',
+                budget: 1200000,
+                status: 'Contacted',
+                date: '2026-12-21'
+            },
+            {
+                id: 'LD-104',
+                name: 'Ayesha Siddiqui',
+                city: 'Rawalpindi',
+                phone: '923451239876',
+                service: 'Visit Visa',
+                details: 'Saudi Family Visit Visa (2 Applicants)',
+                budget: 180000,
+                status: 'New',
+                date: '2026-12-22'
+            },
+            {
+                id: 'LD-105',
+                name: 'Zain Ul Abideen',
+                city: 'Islamabad',
+                phone: '923018887766',
+                service: 'Consultation',
+                details: 'Ramadan 2027 Group Umrah Inquiry',
+                budget: 520000,
+                status: 'New',
+                date: '2026-12-22'
+            }
+        ];
+
+        // Default Agent Diaries & Travel History
+        const defaultDiaries = [
+            {
+                id: 'DR-1',
+                title: 'مکہ ابراہیم الخلیل روڈ 4-اسٹار ہوٹلز کا معائنہ',
+                agent: 'احمد رضا',
+                category: 'Hotel Inspection',
+                location: 'Makkah, KSA',
+                date: '2026-12-15',
+                summary: 'بزرگوں اور فیملیز کے لیے پیدل فاصلے، لفٹ اسپیڈ اور ناشتے کے معیار کا براہ راست جائزہ لیا گیا۔ تمام رپورٹس تسلی بخش ہیں۔'
+            },
+            {
+                id: 'DR-2',
+                title: 'دبئی کارپوریٹ ایکسپو گروپ ٹور (18 افراد)',
+                agent: 'بلال خان',
+                category: 'Group Tour',
+                location: 'Dubai, UAE',
+                date: '2026-12-08',
+                summary: '5 روزہ بزنس ٹور، ہوٹل بکنگ، ویزا پراسیسنگ اور ایئرپورٹ پک اینڈ ڈراپ کا کامیاب انتظام۔'
+            },
+            {
+                id: 'DR-3',
+                title: 'جدہ تا مدینہ پرائیویٹ GMC بمقابلہ حرمین ٹرین',
+                agent: 'عثمان طارق',
+                category: 'Field Report',
+                location: 'Madinah, KSA',
+                date: '2026-11-28',
+                summary: 'زیادہ سامان والی فیملیز کے لیے GMC بہترین اور آرام دہ آپشن ہے۔ کم سامان والے مسافروں کے لیے ٹرین تیز ترین ہے۔'
+            }
+        ];
+
+       // Tamaam leads fetch karein
+async function fetchLeadsFromSupabase() {
+  const { data, error } = await supabaseClient
+    .from('leads')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Fetch error:', error.message);
+    return [];
+  }
+  return data;
+}
+
+// Lead ka status update karein (New -> Contacted -> Confirmed etc.)
+async function updateLeadStatus(id, newStatus) {
+  const { error } = await supabaseClient
+    .from('leads')
+    .update({ status: newStatus })
+    .eq('id', id);
+
+  if (error) console.error('Update error:', error.message);
+}
+
+        function saveData() {
+            localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify(leads));
+            localStorage.setItem(STORAGE_DIARIES_KEY, JSON.stringify(diaries));
+        }
+
+        // Translations
+        const i18n = {
+            ur: {
+                admin_sub: 'ایڈمن پورٹل و CRM',
+                nav_overview: 'اوورویو (KPIs)',
+                nav_leads: 'لیڈز اور بکنگز (CRM)',
+                nav_diaries: 'ایجنٹ ڈائریز مینیجر',
+                nav_settings: 'سیٹنگز اور ایکسپورٹ',
+                role_title: 'سپر ایڈمن پینل',
+                btn_export: 'CSV ایکسپورٹ',
+                kpi_active: 'کل فعال لیڈز',
+                kpi_confirmed: 'کنفرم بکنگز',
+                kpi_pending: 'زیرِ التواء کوٹیشنز',
+                kpi_revenue: 'تخمینی کل ریونیو (PKR)',
+                recent_activity: 'حالیہ سرگرمیاں اور لیڈز',
+                view_all: 'سب دیکھیں',
+                quick_actions: 'فوری اقدامات',
+                btn_add_lead: 'نئی لیڈ شامل کریں',
+                btn_add_diary: 'نئی ایجنٹ ڈائری لکھیں',
+                storage_note: 'آپ کی تمام تبدیلیاں خودکار طور پر براؤزر میں محفوظ ہو رہی ہیں۔',
+                th_name: 'نام اور شہر',
+                th_phone: 'واٹس ایپ / فون',
+                th_service: 'سروس',
+                th_budget: 'تفصیلات اور بجٹ (PKR)',
+                th_status: 'اسٹیٹس',
+                th_actions: 'اقدامات',
+                no_leads: 'کوئی لیڈ نہیں ملی۔',
+                diaries_heading: 'ایجنٹ ڈائریز اور ٹریول ہسٹری',
+                diaries_sub: 'ہوٹل معائنہ، گروپ ٹورز اور فیلڈ رپورٹس کا ریکارڈ یہاں مینیج کریں۔',
+                set_export_title: 'لیڈز ڈیٹا ایکسپورٹ (CSV)',
+                set_export_desc: 'تمام موجودہ لیڈز اور بکنگز کو Excel/Google Sheets کے لیے CSV فائل کے طور پر ڈاؤن لوڈ کریں۔',
+                set_reset_title: 'ڈیمو ڈیٹا ری سیٹ کریں',
+                set_reset_desc: 'اگر آپ ابتدائی سیمپل لیڈز اور ایجنٹ ڈائریز بحال کرنا چاہتے ہیں تو یہاں کلک کریں۔',
+                btn_reset: 'ڈیفالٹ ڈیٹا بحال کریں',
+                modal_lead_title: 'نئی لیڈ شامل کریں',
+                modal_diary_title: 'نئی ایجنٹ ڈائری انٹری',
+                btn_cancel: 'منسوخ',
+                btn_save: 'محفوظ کریں',
+            },
+            en: {
+                admin_sub: 'Admin Portal & CRM',
+                nav_overview: 'Overview (KPIs)',
+                nav_leads: 'Leads & Bookings (CRM)',
+                nav_diaries: 'Agent Diaries Manager',
+                nav_settings: 'Settings & Export',
+                role_title: 'Super Admin Panel',
+                btn_export: 'Export CSV',
+                kpi_active: 'Total Active Leads',
+                kpi_confirmed: 'Confirmed Bookings',
+                kpi_pending: 'Pending Quotes',
+                kpi_revenue: 'Estimated Revenue (PKR)',
+                recent_activity: 'Recent Activity & Leads',
+                view_all: 'View All',
+                quick_actions: 'Quick Actions',
+                btn_add_lead: 'Add New Lead',
+                btn_add_diary: 'Add Diary Entry',
+                storage_note: 'All changes are automatically saved in your browser.',
+                th_name: 'Name & City',
+                th_phone: 'WhatsApp / Phone',
+                th_service: 'Service',
+                th_budget: 'Details & Budget (PKR)',
+                th_status: 'Status',
+                th_actions: 'Actions',
+                no_leads: 'No leads found.',
+                diaries_heading: 'Agent Diaries & Travel History',
+                diaries_sub: 'Manage hotel inspections, group tours, and field reports for brand credibility.',
+                set_export_title: 'Export Leads Data (CSV)',
+                set_export_desc: 'Download all current leads and bookings as a CSV file for Excel or Google Sheets.',
+                set_reset_title: 'Reset Demo Data',
+                set_reset_desc: 'Click here to restore the initial sample leads and agent diary entries.',
+                btn_reset: 'Restore Default Data',
+                modal_lead_title: 'Add New Lead',
+                modal_diary_title: 'Add Agent Diary Entry',
+                btn_cancel: 'Cancel',
+                btn_save: 'Save',
+            }
+        };
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        // Toggle RTL Urdu / LTR English
+        function toggleLanguage() {
+            currentLang = currentLang === 'ur' ? 'en' : 'ur';
+            const html = document.documentElement;
+            html.lang = currentLang;
+            html.dir = currentLang === 'ur' ? 'rtl' : 'ltr';
+            document.getElementById('langLabel').textContent = currentLang === 'ur' ? 'English' : 'اردو';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.textContent = i18n[currentLang][key];
+                }
+            });
+            document.getElementById('searchLeads').placeholder = currentLang === 'ur'
+                ? 'نام یا فون نمبر تلاش کریں...'
+                : 'Search by name or phone...';
+            updatePageTitle();
+        }
+
+        function updatePageTitle() {
+            const map = {
+                overview: i18n[currentLang].nav_overview,
+                leads: i18n[currentLang].nav_leads,
+                diaries: i18n[currentLang].nav_diaries,
+                settings: i18n[currentLang].nav_settings
+            };
+            document.getElementById('pageTitle').textContent = map[currentView];
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const isHidden = sidebar.classList.contains('translate-x-full') || sidebar.classList.contains('ltr:-translate-x-full');
+            if (isHidden) {
+                sidebar.classList.remove('translate-x-full', 'ltr:-translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full', 'ltr:-translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function switchView(view) {
+            currentView = view;
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-gray-300 hover:bg-white/10 hover:text-white transition cursor-pointer';
+            });
+            const activeBtn = document.getElementById(`nav-${view}`);
+            activeBtn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-brand-green text-white transition cursor-pointer';
+
+            updatePageTitle();
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('translate-x-full', 'ltr:-translate-x-full');
+                document.getElementById('sidebarBackdrop').classList.add('hidden');
+            }
+        }
+
+        // Status Badge Color Classes (Strict Black/White/Green contrast)
+        function getStatusClasses(status) {
+            switch (status) {
+                case 'Confirmed': return 'bg-brand-green text-white border-brand-green';
+                case 'Quoted': return 'bg-brand-green/10 text-brand-green border-brand-green/40';
+                case 'Contacted': return 'bg-gray-100 text-brand-black border-gray-300';
+                default: return 'bg-brand-black text-white border-brand-black';
+            }
+        }
+
+        // Update KPIs & Recent Activity
+        function updateKPIs() {
+            const totalLeads = leads.length;
+            const confirmed = leads.filter(l => l.status === 'Confirmed').length;
+            const pending = leads.filter(l => l.status === 'New' || l.status === 'Quoted').length;
+            const totalRev = leads.reduce((sum, l) => sum + Number(l.budget || 0), 0);
+
+            document.getElementById('kpiActiveLeads').textContent = totalLeads;
+            document.getElementById('kpiConfirmed').textContent = confirmed;
+            document.getElementById('kpiPending').textContent = pending;
+            document.getElementById('kpiRevenue').textContent = totalRev.toLocaleString();
+            document.getElementById('sidebarLeadsBadge').textContent = totalLeads;
+
+            // Recent Activity (Latest 4 leads)
+            const recentEl = document.getElementById('recentActivityList');
+            recentEl.innerHTML = leads.slice(0, 4).map(lead => `
+                <div class="px-6 py-4 flex items-center justify-between gap-4 hover:bg-brand-light transition">
+                    <div class="min-w-0">
+                        <div class="font-bold text-sm text-brand-black truncate">${lead.name} <span class="text-xs font-normal text-gray-500">(${lead.city})</span></div>
+                        <div class="text-xs text-gray-500 truncate">${lead.service} • PKR ${Number(lead.budget).toLocaleString()}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${getStatusClasses(lead.status)} whitespace-nowrap">${lead.status}</span>
+                </div>
+            `).join('') || `<div class="p-6 text-center text-sm text-gray-500">No activity yet.</div>`;
+        }
+
+        // Render Leads Table
+        function renderLeads() {
+            const query = document.getElementById('searchLeads').value.trim().toLowerCase();
+            const statusFilter = document.getElementById('filterStatus').value;
+            const serviceFilter = document.getElementById('filterService').value;
+
+            const filtered = leads.filter(l => {
+                const matchSearch = l.name.toLowerCase().includes(query) || l.phone.includes(query) || l.city.toLowerCase().includes(query);
+                const matchStatus = statusFilter === 'all' || l.status === statusFilter;
+                const matchService = serviceFilter === 'all' || l.service === serviceFilter;
+                return matchSearch && matchStatus && matchService;
+            });
+
+            const tbody = document.getElementById('leadsTableBody');
+            const emptyMsg = document.getElementById('emptyLeadsMsg');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+            emptyMsg.classList.add('hidden');
+
+            tbody.innerHTML = filtered.map(lead => {
+                const waText = encodeURIComponent(`Assalam o Alaikum ${lead.name}! This is Noshirwan World Travels and Tours following up on your inquiry for "${lead.service}" (${lead.details}). How may we assist you further?`);
+                return `
+                    <tr class="hover:bg-brand-light transition">
+                        <td class="px-5 py-4">
+                            <div class="font-bold text-brand-black">${lead.name}</div>
+                            <div class="text-xs text-gray-500">${lead.city} • ${lead.date}</div>
+                        </td>
+                        <td class="px-5 py-4 font-mono text-xs font-semibold text-gray-700">${lead.phone}</td>
+                        <td class="px-5 py-4">
+                            <span class="inline-block px-2.5 py-1 rounded-lg bg-gray-100 text-brand-black text-xs font-bold">${lead.service}</span>
+                        </td>
+                        <td class="px-5 py-4">
+                            <div class="text-xs text-gray-600 max-w-xs">${lead.details}</div>
+                            <div class="font-extrabold text-brand-green text-xs mt-1">PKR ${Number(lead.budget).toLocaleString()}</div>
+                        </td>
+                        <td class="px-5 py-4">
+                            <select onchange="updateLeadStatus('${lead.id}', this.value)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border-2 cursor-pointer focus:outline-none ${getStatusClasses(lead.status)}">
+                                <option value="New" class="bg-white text-black" ${lead.status === 'New' ? 'selected' : ''}>New</option>
+                                <option value="Contacted" class="bg-white text-black" ${lead.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                                <option value="Quoted" class="bg-white text-black" ${lead.status === 'Quoted' ? 'selected' : ''}>Quoted</option>
+                                <option value="Confirmed" class="bg-white text-black" ${lead.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                            </select>
+                        </td>
+                        <td class="px-5 py-4">
+                            <div class="flex items-center justify-center gap-2">
+                                <a href="https://wa.me/${lead.phone}?text=${waText}" target="_blank" rel="noopener noreferrer" title="WhatsApp Follow-up" class="w-9 h-9 rounded-xl bg-brand-green hover:bg-brand-greenHover text-white flex items-center justify-center transition shadow-sm">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </a>
+                                <button onclick="deleteLead('${lead.id}')" title="Delete Lead" class="w-9 h-9 rounded-xl border border-gray-300 hover:bg-brand-black hover:text-white text-gray-600 flex items-center justify-center transition cursor-pointer">
+                                    <i class="fa-solid fa-trash-can text-sm"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateLeadStatus(id, newStatus) {
+            const lead = leads.find(l => l.id === id);
+            if (lead) {
+                lead.status = newStatus;
+                saveData();
+                updateKPIs();
+                renderLeads();
+                showToast(`Status updated to ${newStatus}`);
+            }
+        }
+
+        function deleteLead(id) {
+            leads = leads.filter(l => l.id !== id);
+            saveData();
+            updateKPIs();
+            renderLeads();
+            showToast(currentLang === 'ur' ? 'لیڈ حذف کر دی گئی' : 'Lead deleted');
+        }
+
+        // Lead Modal
+        function openLeadModal() {
+            document.getElementById('leadModal').classList.remove('hidden');
+        }
+        function closeLeadModal() {
+            document.getElementById('leadModal').classList.add('hidden');
+            document.getElementById('leadForm').reset();
+        }
+        function saveNewLead(e) {
+            e.preventDefault();
+            const newLead = {
+                id: 'LD-' + Date.now().toString().slice(-4),
+                name: document.getElementById('newLeadName').value.trim(),
+                city: document.getElementById('newLeadCity').value.trim(),
+                phone: document.getElementById('newLeadPhone').value.replace(/[^0-9]/g, ''),
+                service: document.getElementById('newLeadService').value,
+                budget: Number(document.getElementById('newLeadBudget').value),
+                status: document.getElementById('newLeadStatus').value,
+                details: document.getElementById('newLeadDetails').value.trim(),
+                date: new Date().toISOString().split('T')[0]
+            };
+            leads.unshift(newLead);
+            saveData();
+            updateKPIs();
+            renderLeads();
+            closeLeadModal();
+            showToast(currentLang === 'ur' ? 'نئی لیڈ محفوظ ہو گئی!' : 'New lead added!');
+        }
+
+        // Render Agent Diaries
+        function renderDiaries() {
+            const grid = document.getElementById('diariesGrid');
+            if (diaries.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center p-10 bg-white rounded-2xl border border-gray-200 text-gray-500">No diary entries yet.</div>`;
+                return;
+            }
+            grid.innerHTML = diaries.map(d => `
+                <article class="bg-white rounded-2xl border-2 border-brand-black/10 hover:border-brand-green p-6 shadow-sm flex flex-col justify-between space-y-4 transition">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-brand-black text-white text-[11px] font-bold">${d.category}</span>
+                            <button onclick="deleteDiary('${d.id}')" title="Delete Entry" class="text-gray-400 hover:text-brand-black transition cursor-pointer">
+                                <i class="fa-solid fa-trash-can text-sm"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-brand-black leading-snug">${d.title}</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">${d.summary}</p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 font-semibold">
+                        <span class="text-brand-green"><i class="fa-solid fa-user-check"></i> ${d.agent}</span>
+                        <span><i class="fa-solid fa-location-dot"></i> ${d.location} • ${d.date}</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function deleteDiary(id) {
+            diaries = diaries.filter(d => d.id !== id);
+            saveData();
+            renderDiaries();
+            showToast(currentLang === 'ur' ? 'ڈائری انٹری حذف ہو گئی' : 'Diary entry deleted');
+        }
+
+        // Diary Modal
+        function openDiaryModal() {
+            document.getElementById('newDiaryDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('diaryModal').classList.remove('hidden');
+        }
+        function closeDiaryModal() {
+            document.getElementById('diaryModal').classList.add('hidden');
+            document.getElementById('diaryForm').reset();
+        }
+        function saveNewDiary(e) {
+            e.preventDefault();
+            const entry = {
+                id: 'DR-' + Date.now().toString().slice(-4),
+                title: document.getElementById('newDiaryTitle').value.trim(),
+                agent: document.getElementById('newDiaryAgent').value.trim(),
+                category: document.getElementById('newDiaryCategory').value,
+                location: document.getElementById('newDiaryLocation').value.trim(),
+                date: document.getElementById('newDiaryDate').value,
+                summary: document.getElementById('newDiarySummary').value.trim()
+            };
+            diaries.unshift(entry);
+            saveData();
+            renderDiaries();
+            closeDiaryModal();
+            showToast(currentLang === 'ur' ? 'ڈائری انٹری شامل ہو گئی!' : 'Diary entry added!');
+        }
+
+        // Export Leads to CSV
+        function exportLeadsToCSV() {
+            if (!leads.length) {
+                showToast('No leads to export');
+                return;
+            }
+            const headers = ['ID', 'Name', 'City', 'Phone', 'Service', 'Details', 'Budget_PKR', 'Status', 'Date'];
+            const rows = leads.map(l => [
+                l.id,
+                `"${l.name.replace(/"/g, '""')}"`,
+                `"${l.city.replace(/"/g, '""')}"`,
+                l.phone,
+                `"${l.service}"`,
+                `"${l.details.replace(/"/g, '""')}"`,
+                l.budget,
+                l.status,
+                l.date
+            ].join(','));
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', `Noshirwan_World_Leads_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast(currentLang === 'ur' ? 'CSV فائل ڈاؤن لوڈ ہو گئی' : 'CSV downloaded!');
+        }
+
+        // Reset Demo Data
+        function resetDemoData() {
+            leads = JSON.parse(JSON.stringify(defaultLeads));
+            diaries = JSON.parse(JSON.stringify(defaultDiaries));
+            saveData();
+            updateKPIs();
+            renderLeads();
+            renderDiaries();
+            showToast(currentLang === 'ur' ? 'ڈیفالٹ ڈیٹا بحال ہو گیا' : 'Default demo data restored');
+        }
+
+        // Initialize on window load
+        window.onload = function () {
+            updateKPIs();
+            renderLeads();
+            renderDiaries();
+        };
+    </script>
+</body>
+</html>

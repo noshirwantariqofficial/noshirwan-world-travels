@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noshirwan World Travels and Tours | عمرہ، بزنس ٹورز اور ایجنٹ ڈائریز</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Nastaliq Urdu / Noto Sans Arabic for crisp Urdu rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0A0A0A',
+                            dark: '#111111',
+                            white: '#FFFFFF',
+                            light: '#F8F9FA',
+                            green: '#15803D',
+                            greenHover: '#16A34A',
+                        }
+                    },
+                    fontFamily: {
+                        urdu: ['"Noto Sans Arabic"', 'Inter', 'sans-serif'],
+                        en: ['Inter', '"Noto Sans Arabic"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #0A0A0A;
+        }
+        html[lang="en"] body {
+            font-family: 'Inter', 'Noto Sans Arabic', sans-serif;
+        }
+        /* Custom smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F9FA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #15803D;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://xfpigfudjyftgfqunnoo.supabase.co/rest/v1/';
+  const SUPABASE_KEY = 'YAHAN_APNI_ANON_KEY_PASTE_KAREIN';
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+</script>
+<body class="antialiased selection:bg-brand-green selection:text-white">
+
+    <!-- 1. HEADER & NAVIGATION (Black Header with White text & Green CTAs) -->
+    <header class="sticky top-0 z-50 bg-brand-black text-white border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Branding Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-brand-green flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:bg-brand-greenHover transition">
+                        NW
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-extrabold text-base sm:text-lg tracking-wide text-white">Noshirwan World Travels and Tours</span>
+                        <span class="block text-xs text-green-400 font-medium" data-i18n="tagline">اعتماد اور تجربے کا سفر</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+                    <a href="#home" class="hover:text-green-400 transition" data-i18n="nav_home">ہوم</a>
+                    <a href="#builder" class="hover:text-green-400 transition" data-i18n="nav_builder">عمرہ بلڈر</a>
+                    <a href="#business" class="hover:text-green-400 transition" data-i18n="nav_business">بزنس ٹورز</a>
+                    <a href="#diaries" class="hover:text-green-400 transition" data-i18n="nav_diaries">ایجنٹ ڈائریز</a>
+                    <a href="#consultation" class="hover:text-green-400 transition" data-i18n="nav_about">مشاورت / رابطہ</a>
+                </nav>
+
+                <!-- Right Actions: Language Toggle & WhatsApp Button -->
+                <div class="flex items-center gap-3">
+                    <!-- RTL Urdu / English Toggle -->
+                    <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-semibold transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-globe text-green-400"></i>
+                        <span id="langLabel">English</span>
+                    </button>
+
+                    <!-- WhatsApp Consultation Button -->
+                    <a href="https://wa.me/923001234567?text=Assalam%20o%20Alaikum%2C%20I%20want%20information%20about%20Umrah%20packages%20from%20Noshirwan%20World%20Travels%20and%20Tours." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-brand-green hover:bg-brand-greenHover text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition shadow-md">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span data-i18n="whatsapp_btn">واٹس ایپ مشاورت</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-white/20 hover:bg-white/10 text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 border-t border-white/10 pt-3 space-y-2">
+                <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/10 text-sm" data-i18n="nav_home">ہوم</a>
+                <a href="#builder" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/10 text-sm" data-i18n="nav_builder">عمرہ بلڈر</a>
+                <a href="#business" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/10 text-sm" data-i18n="nav_business">بزنس ٹورز</a>
+                <a href="#diaries" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/10 text-sm" data-i18n="nav_diaries">ایجنٹ ڈائریز</a>
+                <a href="#consultation" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-white/10 text-sm" data-i18n="nav_about">مشاورت / رابطہ</a>
+                <a href="https://wa.me/923001234567" target="_blank" class="flex items-center justify-center gap-2 bg-brand-green text-white px-4 py-2.5 rounded-xl text-sm font-semibold mt-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span data-i18n="whatsapp_btn">واٹس ایپ مشاورت</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative bg-brand-black text-white overflow-hidden">
+        <!-- Subtle Background Pattern Overlay -->
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#16A34A 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-green/20 border border-brand-green/40 text-green-400 text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span data-i18n="hero_badge">ایجنٹ ویریفائیڈ عمرہ، بزنس ٹورز اور وزٹ ویزے</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight" data-i18n="hero_title">
+                        صرف ٹکٹ نہیں، ایک <span class="text-green-400">مکمل اور مستند</span> سفر کا تجربہ
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed" data-i18n="hero_subtitle">
+                        Noshirwan World Travels and Tours کے ٹریول ایجنٹس خود حرمین کے ہوٹلز، ٹرانسپورٹ اور زیارات کا معائنہ کر کے آپ کے لیے بہترین پیکیج تیار کرتے ہیں۔ شفاف قیمتیں، مکمل ریکارڈ اور 24/7 آن گراؤنڈ سپورٹ۔
+                    </p>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#builder" class="inline-flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-greenHover text-white font-bold px-7 py-4 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 text-center">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span data-i18n="hero_cta_1">اپنا عمرہ پیکیج بنائیں</span>
+                        </a>
+                        <a href="#consultation" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-brand-black font-bold px-7 py-4 rounded-xl shadow-lg transition text-center">
+                            <i class="fa-solid fa-phone-volume text-brand-green"></i>
+                            <span data-i18n="hero_cta_2">مفت کنسلٹیشن بک کریں</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Trust Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-green-400">1200+</div>
+                            <div class="text-xs text-gray-400" data-i18n="stat_1">مطمئن زائرین</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">100%</div>
+                            <div class="text-xs text-gray-400" data-i18n="stat_2">ویریفائیڈ ہوٹلز</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-green-400">24/7</div>
+                            <div class="text-xs text-gray-400" data-i18n="stat_3">سعودی سپورٹ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Card Showcase -->
+                <div class="lg:col-span-5">
+                    <div class="bg-brand-dark border border-white/15 rounded-2xl p-6 shadow-2xl space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <span class="text-sm font-semibold text-green-400 flex items-center gap-2">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span data-i18n="hero_card_title">لائیو ایجنٹ رپورٹ</span>
+                            </span>
+                            <span class="text-xs bg-white/10 px-2.5 py-1 rounded-full text-gray-300">DTS Licensed</span>
+                        </div>
+                        <img src="https://placehold.co/600x360/111111/16A34A?text=Noshirwan+World+Travels+and+Tours" onerror="this.onerror=null; this.src='https://placehold.co/600x360/0A0A0A/FFFFFF?text=Umrah+Packages';" alt="Makkah & Madinah Verified Tours" class="w-full h-48 object-cover rounded-xl border border-white/10">
+                        <div class="space-y-2">
+                            <h3 class="font-bold text-lg text-white" data-i18n="hero_card_heading">رمضان و شوال 2027 کے گروپس کھل گئے</h3>
+                            <p class="text-sm text-gray-400" data-i18n="hero_card_desc">مکہ اور مدینہ میں حرم سے قریب ترین ہوٹلز، ڈائریکٹ فلائٹس اور پرائیویٹ GMC ٹرانسپورٹ کی سہولت۔</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-2">
+                            <div class="flex items-center gap-2 text-xs text-gray-300">
+                                <i class="fa-solid fa-star text-green-400"></i>
+                                <span>4.9/5 <span data-i18n="reviews_label">ریٹنگ</span></span>
+                            </div>
+                            <a href="#diaries" class="text-xs font-bold text-green-400 hover:underline flex items-center gap-1">
+                                <span data-i18n="read_diaries">ایجنٹ ڈائریز دیکھیں</span>
+                                <i class="fa-solid fa-arrow-left rtl:inline hidden"></i>
+                                <i class="fa-solid fa-arrow-right ltr:inline hidden"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 4-STEP CUSTOM UMRAH PACKAGE BUILDER -->
+    <section id="builder" class="py-16 sm:py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-green/10 text-brand-green text-xs font-bold uppercase tracking-wider" data-i18n="builder_badge">کسٹم پیکیج بلڈر</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-black" data-i18n="builder_title">اپنا عمرہ پیکیج خود تیار کریں</h2>
+                <p class="text-gray-600 text-sm sm:text-base" data-i18n="builder_subtitle">اپنے بجٹ اور سہولت کے مطابق دن، ہوٹل، ٹرانسپورٹ اور ایڈ-آنز منتخب کریں۔ لائیو تخمینہ فوری دیکھیں اور واٹس ایپ پر کوٹیشن حاصل کریں۔</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left/Main 4-Step Wizard -->
+                <div class="lg:col-span-8 bg-white rounded-2xl border-2 border-brand-black/10 shadow-sm p-6 sm:p-8 space-y-8">
+                    <!-- Step Indicator Bar -->
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4">
+                        <button onclick="goToStep(1)" id="stepTab1" class="step-tab flex flex-col items-center p-3 rounded-xl border-2 border-brand-green bg-brand-green/5 text-brand-green font-bold transition cursor-pointer">
+                            <span class="text-xs opacity-75">Step 1</span>
+                            <span class="text-xs sm:text-sm mt-0.5" data-i18n="step1_label">سفر اور افراد</span>
+                        </button>
+                        <button onclick="goToStep(2)" id="stepTab2" class="step-tab flex flex-col items-center p-3 rounded-xl border-2 border-gray-200 bg-white text-gray-500 font-semibold transition cursor-pointer hover:border-brand-black">
+                            <span class="text-xs opacity-75">Step 2</span>
+                            <span class="text-xs sm:text-sm mt-0.5" data-i18n="step2_label">ہوٹل اور کمرہ</span>
+                        </button>
+                        <button onclick="goToStep(3)" id="stepTab3" class="step-tab flex flex-col items-center p-3 rounded-xl border-2 border-gray-200 bg-white text-gray-500 font-semibold transition cursor-pointer hover:border-brand-black">
+                            <span class="text-xs opacity-75">Step 3</span>
+                            <span class="text-xs sm:text-sm mt-0.5" data-i18n="step3_label">ٹرانسپورٹ</span>
+                        </button>
+                        <button onclick="goToStep(4)" id="stepTab4" class="step-tab flex flex-col items-center p-3 rounded-xl border-2 border-gray-200 bg-white text-gray-500 font-semibold transition cursor-pointer hover:border-brand-black">
+                            <span class="text-xs opacity-75">Step 4</span>
+                            <span class="text-xs sm:text-sm mt-0.5" data-i18n="step4_label">ایڈ-آنز</span>
+                        </button>
+                    </div>
+
+                    <!-- STEP 1: Duration & Travelers -->
+                    <div id="stepContent1" class="step-panel space-y-6">
+                        <h3 class="text-xl font-bold text-brand-black flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-days text-brand-green"></i>
+                            <span data-i18n="s1_heading">سفر کا دورانیہ اور مسافروں کی تعداد</span>
+                        </h3>
+
+                        <!-- Duration Selection -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3" data-i18n="duration_label">کل ایام (Days)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <button type="button" onclick="selectDuration(7)" data-duration="7" class="dur-btn p-4 rounded-xl border-2 border-gray-200 hover:border-brand-green text-center font-bold transition cursor-pointer">
+                                    <span class="block text-2xl">7</span>
+                                    <span class="text-xs text-gray-500" data-i18n="days_word">دن</span>
+                                </button>
+                                <button type="button" onclick="selectDuration(10)" data-duration="10" class="dur-btn p-4 rounded-xl border-2 border-brand-green bg-brand-green/5 text-brand-green text-center font-bold transition cursor-pointer">
+                                    <span class="block text-2xl">10</span>
+                                    <span class="text-xs" data-i18n="days_word">دن</span>
+                                </button>
+                                <button type="button" onclick="selectDuration(14)" data-duration="14" class="dur-btn p-4 rounded-xl border-2 border-gray-200 hover:border-brand-green text-center font-bold transition cursor-pointer">
+                                    <span class="block text-2xl">14</span>
+                                    <span class="text-xs text-gray-500" data-i18n="days_word">دن</span>
+                                </button>
+                                <button type="button" onclick="selectDuration(21)" data-duration="21" class="dur-btn p-4 rounded-xl border-2 border-gray-200 hover:border-brand-green text-center font-bold transition cursor-pointer">
+                                    <span class="block text-2xl">21</span>
+                                    <span class="text-xs text-gray-500" data-i18n="days_word">دن</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Travel Date -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2" data-i18n="date_label">متوقع تاریخِ روانگی</label>
+                            <input type="date" id="travelDate" onchange="updateSummary()" class="w-full sm:w-1/2 px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm font-medium">
+                        </div>
+
+                        <!-- Travelers Count -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl border-2 border-gray-200 flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-brand-black" data-i18n="adults_label">بالغ (Adults)</div>
+                                    <div class="text-xs text-gray-500" data-i18n="adults_sub">12 سال یا زائد</div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="changeCount('adults', -1)" class="w-9 h-9 rounded-lg bg-gray-100 hover:bg-brand-black hover:text-white font-bold transition">-</button>
+                                    <span id="adultsCount" class="w-6 text-center font-extrabold text-lg">2</span>
+                                    <button type="button" onclick="changeCount('adults', 1)" class="w-9 h-9 rounded-lg bg-brand-green text-white hover:bg-brand-greenHover font-bold transition">+</button>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl border-2 border-gray-200 flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold text-brand-black" data-i18n="children_label">بچے (Children)</div>
+                                    <div class="text-xs text-gray-500" data-i18n="children_sub">2 سے 11 سال</div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="changeCount('children', -1)" class="w-9 h-9 rounded-lg bg-gray-100 hover:bg-brand-black hover:text-white font-bold transition">-</button>
+                                    <span id="childrenCount" class="w-6 text-center font-extrabold text-lg">0</span>
+                                    <button type="button" onclick="changeCount('children', 1)" class="w-9 h-9 rounded-lg bg-brand-green text-white hover:bg-brand-greenHover font-bold transition">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Hotels & Room Type -->
+                    <div id="stepContent2" class="step-panel hidden space-y-6">
+                        <h3 class="text-xl font-bold text-brand-black flex items-center gap-2">
+                            <i class="fa-solid fa-hotel text-brand-green"></i>
+                            <span data-i18n="s2_heading">مکہ اور مدینہ ہوٹل کا انتخاب</span>
+                        </h3>
+
+                        <!-- Hotel Category -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button type="button" onclick="selectHotel('economy')" data-hotel="economy" class="hotel-btn p-5 rounded-xl border-2 border-gray-200 text-start transition cursor-pointer hover:border-brand-green">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-bold text-brand-black">Economy 3★</span>
+                                    <span class="text-xs font-bold text-brand-green">PKR 12k/n</span>
+                                </div>
+                                <p class="text-xs text-gray-500" data-i18n="hotel_eco_desc">حرم سے 800-1200 میٹر فاصلہ، شٹل سروس دستیاب۔</p>
+                            </button>
+
+                            <button type="button" onclick="selectHotel('standard')" data-hotel="standard" class="hotel-btn p-5 rounded-xl border-2 border-brand-green bg-brand-green/5 text-start transition cursor-pointer">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-bold text-brand-black">Standard 4★</span>
+                                    <span class="text-xs font-bold text-brand-green">PKR 22k/n</span>
+                                </div>
+                                <p class="text-xs text-gray-600" data-i18n="hotel_std_desc">حرم سے 300-500 میٹر پیدل فاصلہ، صاف اور آرام دہ۔</p>
+                            </button>
+
+                            <button type="button" onclick="selectHotel('luxury')" data-hotel="luxury" class="hotel-btn p-5 rounded-xl border-2 border-gray-200 text-start transition cursor-pointer hover:border-brand-green">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="font-bold text-brand-black">Luxury 5★</span>
+                                    <span class="text-xs font-bold text-brand-green">PKR 45k/n</span>
+                                </div>
+                                <p class="text-xs text-gray-500" data-i18n="hotel_lux_desc">حرم کے بالکل قریب (Clock Tower / Zero Meter)۔</p>
+                            </button>
+                        </div>
+
+                        <!-- Room Type -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3" data-i18n="room_label">کمرے کی قسم (Room Type)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <button type="button" onclick="selectRoom('sharing')" data-room="sharing" class="room-btn p-3.5 rounded-xl border-2 border-gray-200 font-bold text-sm transition cursor-pointer" data-i18n="room_sharing">شیئرنگ</button>
+                                <button type="button" onclick="selectRoom('quad')" data-room="quad" class="room-btn p-3.5 rounded-xl border-2 border-brand-green bg-brand-green/5 text-brand-green font-bold text-sm transition cursor-pointer" data-i18n="room_quad">کواڈ (4 افراد)</button>
+                                <button type="button" onclick="selectRoom('triple')" data-room="triple" class="room-btn p-3.5 rounded-xl border-2 border-gray-200 font-bold text-sm transition cursor-pointer" data-i18n="room_triple">ٹرپل (3 افراد)</button>
+                                <button type="button" onclick="selectRoom('double')" data-room="double" class="room-btn p-3.5 rounded-xl border-2 border-gray-200 font-bold text-sm transition cursor-pointer" data-i18n="room_double">ڈبل (2 افراد)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Transport & Ziyarat -->
+                    <div id="stepContent3" class="step-panel hidden space-y-6">
+                        <h3 class="text-xl font-bold text-brand-black flex items-center gap-2">
+                            <i class="fa-solid fa-van-shuttle text-brand-green"></i>
+                            <span data-i18n="s3_heading">ٹرانسپورٹ اور زیارات</span>
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button type="button" onclick="selectTransport('bus')" data-transport="bus" class="trans-btn p-5 rounded-xl border-2 border-brand-green bg-brand-green/5 text-start transition cursor-pointer">
+                                <i class="fa-solid fa-bus text-brand-green text-2xl mb-2"></i>
+                                <div class="font-bold text-brand-black" data-i18n="trans_bus">شیئرڈ بس</div>
+                                <div class="text-xs text-gray-600 mt-1">PKR 8,000 / person</div>
+                            </button>
+
+                            <button type="button" onclick="selectTransport('sedan')" data-transport="sedan" class="trans-btn p-5 rounded-xl border-2 border-gray-200 text-start transition cursor-pointer hover:border-brand-green">
+                                <i class="fa-solid fa-car text-brand-black text-2xl mb-2"></i>
+                                <div class="font-bold text-brand-black" data-i18n="trans_sedan">پرائیویٹ سیڈان کار</div>
+                                <div class="text-xs text-gray-500 mt-1">PKR 35,000 / vehicle</div>
+                            </button>
+
+                            <button type="button" onclick="selectTransport('gmc')" data-transport="gmc" class="trans-btn p-5 rounded-xl border-2 border-gray-200 text-start transition cursor-pointer hover:border-brand-green">
+                                <i class="fa-solid fa-truck-monster text-brand-black text-2xl mb-2"></i>
+                                <div class="font-bold text-brand-black" data-i18n="trans_gmc">GMC / کوسٹر (VIP)</div>
+                                <div class="text-xs text-gray-500 mt-1">PKR 75,000 / vehicle</div>
+                            </button>
+                        </div>
+
+                        <!-- Guided Ziyarat Toggle -->
+                        <label class="flex items-center justify-between p-5 rounded-xl border-2 border-gray-200 hover:border-brand-green cursor-pointer transition bg-brand-light">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-mosque text-brand-green text-xl"></i>
+                                <div>
+                                    <div class="font-bold text-brand-black" data-i18n="ziyarat_label">گائیڈڈ زیارات (مکہ و مدینہ)</div>
+                                    <div class="text-xs text-gray-500" data-i18n="ziyarat_sub">تاریخی مقامات کی مستند رہنمائی کے ساتھ سیر (+PKR 6,500 فی کس)</div>
+                                </div>
+                            </div>
+                            <input type="checkbox" id="ziyaratToggle" onchange="updateSummary()" checked class="w-5 h-5 accent-brand-green cursor-pointer">
+                        </label>
+                    </div>
+
+                    <!-- STEP 4: Add-ons -->
+                    <div id="stepContent4" class="step-panel hidden space-y-6">
+                        <h3 class="text-xl font-bold text-brand-black flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-brand-green"></i>
+                            <span data-i18n="s4_heading">اضافی سہولیات (Add-ons)</span>
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label class="flex items-center justify-between p-4 rounded-xl border-2 border-gray-200 hover:border-brand-green cursor-pointer transition">
+                                <div>
+                                    <div class="font-bold text-sm" data-i18n="addon_visa">عمرہ ویزا پروسیسنگ</div>
+                                    <div class="text-xs text-gray-500">PKR 48,000 / person</div>
+                                </div>
+                                <input type="checkbox" id="addonVisa" onchange="updateSummary()" checked class="w-5 h-5 accent-brand-green cursor-pointer">
+                            </label>
+
+                            <label class="flex items-center justify-between p-4 rounded-xl border-2 border-gray-200 hover:border-brand-green cursor-pointer transition">
+                                <div>
+                                    <div class="font-bold text-sm" data-i18n="addon_insurance">ٹریول انشورنس</div>
+                                    <div class="text-xs text-gray-500">PKR 5,500 / person</div>
+                                </div>
+                                <input type="checkbox" id="addonInsurance" onchange="updateSummary()" class="w-5 h-5 accent-brand-green cursor-pointer">
+                            </label>
+
+                            <label class="flex items-center justify-between p-4 rounded-xl border-2 border-gray-200 hover:border-brand-green cursor-pointer transition">
+                                <div>
+                                    <div class="font-bold text-sm" data-i18n="addon_sim">سعودی ڈیٹا سم کارڈ</div>
+                                    <div class="text-xs text-gray-500">PKR 4,000 / person</div>
+                                </div>
+                                <input type="checkbox" id="addonSim" onchange="updateSummary()" class="w-5 h-5 accent-brand-green cursor-pointer">
+                            </label>
+
+                            <label class="flex items-center justify-between p-4 rounded-xl border-2 border-gray-200 hover:border-brand-green cursor-pointer transition">
+                                <div>
+                                    <div class="font-bold text-sm" data-i18n="addon_meals">روزانہ ناشتہ و ڈنر</div>
+                                    <div class="text-xs text-gray-500">PKR 3,500 / day / person</div>
+                                </div>
+                                <input type="checkbox" id="addonMeals" onchange="updateSummary()" class="w-5 h-5 accent-brand-green cursor-pointer">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Wizard Navigation Buttons -->
+                    <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                        <button type="button" id="prevStepBtn" onclick="prevStep()" class="px-5 py-2.5 rounded-xl border-2 border-gray-300 text-gray-700 font-bold text-sm hover:border-brand-black transition disabled:opacity-40 cursor-pointer" disabled data-i18n="btn_prev">پچھلا مرحلہ</button>
+                        <button type="button" id="nextStepBtn" onclick="nextStep()" class="px-6 py-2.5 rounded-xl bg-brand-black hover:bg-brand-green text-white font-bold text-sm transition cursor-pointer" data-i18n="btn_next">اگلا مرحلہ</button>
+                    </div>
+                </div>
+
+                <!-- Right Live Pricing Summary Card -->
+                <aside class="lg:col-span-4 bg-brand-black text-white rounded-2xl p-6 shadow-xl sticky top-24 border border-white/10 space-y-5">
+                    <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                        <h3 class="font-bold text-lg" data-i18n="summary_title">پیکیج کا خلاصہ</h3>
+                        <span class="bg-brand-green text-white text-xs font-bold px-2.5 py-1 rounded-full">PKR</span>
+                    </div>
+
+                    <div id="summaryDetails" class="space-y-3 text-sm text-gray-300">
+                        <div class="flex justify-between">
+                            <span data-i18n="sum_dur">دورانیہ:</span>
+                            <span class="font-bold text-white" id="sumDuration">10 دن</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span data-i18n="sum_travelers">مسافر:</span>
+                            <span class="font-bold text-white" id="sumTravelers">2 بالغ, 0 بچے</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span data-i18n="sum_hotel">ہوٹل:</span>
+                            <span class="font-bold text-white" id="sumHotel">Standard 4★ (Quad)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span data-i18n="sum_trans">ٹرانسپورٹ:</span>
+                            <span class="font-bold text-white" id="sumTransport">شیئرڈ بس</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span data-i18n="sum_addons">اضافی سہولیات:</span>
+                            <span class="font-bold text-green-400" id="sumAddons">ویزا + زیارات</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/15 pt-4">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-sm text-gray-400" data-i18n="sum_total">تخمینی کل رقم:</span>
+                            <span class="text-2xl sm:text-3xl font-extrabold text-green-400" id="sumTotalPrice">PKR 0</span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-1" data-i18n="sum_note">* حتمی قیمت فلائٹ کی دستیابی کے مطابق ہوگی۔</p>
+                    </div>
+
+                    <button type="button" onclick="shareOnWhatsApp()" class="w-full bg-brand-green hover:bg-brand-greenHover text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2 transition shadow-lg cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span data-i18n="share_wa_btn">واٹس ایپ پر کوٹیشن حاصل کریں</span>
+                    </button>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.5 BUSINESS TOURS & VISITS SECTION -->
+    <section id="business" class="py-16 sm:py-24 bg-brand-black text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-green/20 border border-brand-green/40 text-green-400 text-xs font-bold uppercase tracking-wider" data-i18n="biz_badge">کارپوریٹ اور وزٹس</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold" data-i18n="biz_title">بزنس ٹورز اور انٹرنیشنل وزٹ ویزے</h2>
+                <p class="text-gray-400 text-sm sm:text-base" data-i18n="biz_subtitle">صرف عمرہ ہی نہیں، Noshirwan World Travels and Tours آپ کے کارپوریٹ وفود، ایکسپو ٹورز اور فیملی وزٹس کا بھی مکمل انتظام کرتا ہے۔</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-brand-dark border border-white/15 hover:border-brand-green rounded-2xl p-6 space-y-4 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brand-green/20 text-green-400 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <h3 class="text-xl font-bold" data-i18n="biz_c1_title">کارپوریٹ اور بزنس ٹورز</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed" data-i18n="biz_c1_desc">دبئی، ترکی، سعودی عرب اور چین کے لیے تجارتی نمائشوں، میٹنگز اور وفود کے لیے ویزا، فلائٹ اور ہوٹل کا مکمل بندوبست۔</p>
+                </div>
+                <div class="bg-brand-dark border border-white/15 hover:border-brand-green rounded-2xl p-6 space-y-4 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brand-green/20 text-green-400 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-passport"></i>
+                    </div>
+                    <h3 class="text-xl font-bold" data-i18n="biz_c2_title">فیملی اور وزٹ ویزا کنسلٹنسی</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed" data-i18n="biz_c2_desc">دستاویزات کی درست تیاری، انٹرویو گائیڈنس اور بروقت پراسیسنگ کے ساتھ وزٹ ویزا کی شفاف سروسز۔</p>
+                </div>
+                <div class="bg-brand-dark border border-white/15 hover:border-brand-green rounded-2xl p-6 space-y-4 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brand-green/20 text-green-400 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <h3 class="text-xl font-bold" data-i18n="biz_c3_title">ایئر ٹکٹنگ اور ہوٹل بکنگ</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed" data-i18n="biz_c3_desc">دنیا بھر کی معروف ایئرلائنز کی مناسب ترین ٹکٹیں اور تصدیق شدہ ہوٹل بکنگ 24/7 سپورٹ کے ساتھ۔</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. AGENT DIARIES SECTION (Branding & Trust) -->
+    <section id="diaries" class="py-16 sm:py-24 bg-white border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div class="space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-brand-black text-white text-xs font-bold uppercase tracking-wider" data-i18n="diary_badge">ایجنٹ فیلڈ رپورٹس</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-black" data-i18n="diary_title">ایجنٹ ڈائریز — حقیقی تجربات</h2>
+                    <p class="text-gray-600 text-sm sm:text-base max-w-2xl" data-i18n="diary_subtitle">ہمارے ٹریول اسپیشلسٹ خود سفر کر کے ہوٹلوں، ٹرانسپورٹ اور زیارات کا معائنہ کرتے ہیں اور اپنی رپورٹس یہاں شیئر کرتے ہیں۔</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Diary Card 1 -->
+                <article class="bg-brand-light rounded-2xl border-2 border-gray-200 hover:border-brand-green overflow-hidden shadow-sm transition flex flex-col">
+                    <img src="https://placehold.co/600x360/0A0A0A/FFFFFF?text=Makkah+Hotel+Review" alt="Makkah Hotel Review" class="w-full h-48 object-cover">
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span class="font-semibold text-brand-green"><i class="fa-solid fa-user-check"></i> احمد رضا (Agent)</span>
+                                <span>15 Dec 2026</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-brand-black" data-i18n="d1_title">مکہ کلاک ٹاور بمقابلہ ابراہیم الخلیل روڈ ہوٹلز</h3>
+                            <p class="text-sm text-gray-600 line-clamp-2" data-i18n="d1_excerpt">ہمارے ایجنٹ نے فیملیز اور بزرگوں کے لیے حرم سے پیدل فاصلے اور ناشتے کے معیار کا براہ راست جائزہ لیا۔</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-gray-200">
+                            <span class="text-xs font-bold text-brand-black"><i class="fa-solid fa-star text-brand-green"></i> 4.9 / 5</span>
+                            <button onclick="openDiaryModal(0)" class="text-sm font-bold text-brand-green hover:underline cursor-pointer" data-i18n="read_more">مکمل رپورٹ پڑھیں</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Diary Card 2 -->
+                <article class="bg-brand-light rounded-2xl border-2 border-gray-200 hover:border-brand-green overflow-hidden shadow-sm transition flex flex-col">
+                    <img src="https://placehold.co/600x360/15803D/FFFFFF?text=Madinah+Transport+Guide" alt="Madinah Transport Guide" class="w-full h-48 object-cover">
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span class="font-semibold text-brand-green"><i class="fa-solid fa-user-check"></i> بلال خان (Agent)</span>
+                                <span>02 Dec 2026</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-brand-black" data-i18n="d2_title">جدہ سے مدینہ: حرمین ٹرین بمقابلہ پرائیویٹ GMC</h3>
+                            <p class="text-sm text-gray-600 line-clamp-2" data-i18n="d2_excerpt">وقت، سامان اور آرام کے اعتبار سے فیملیز کے لیے کون سا ٹرانسپورٹ آپشن بہتر ہے؟ مکمل تقابلی رپورٹ۔</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-gray-200">
+                            <span class="text-xs font-bold text-brand-black"><i class="fa-solid fa-star text-brand-green"></i> 4.8 / 5</span>
+                            <button onclick="openDiaryModal(1)" class="text-sm font-bold text-brand-green hover:underline cursor-pointer" data-i18n="read_more">مکمل رپورٹ پڑھیں</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Diary Card 3 -->
+                <article class="bg-brand-light rounded-2xl border-2 border-gray-200 hover:border-brand-green overflow-hidden shadow-sm transition flex flex-col">
+                    <img src="https://placehold.co/600x360/111111/16A34A?text=Ziyarat+Experience" alt="Ziyarat Experience" class="w-full h-48 object-cover">
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span class="font-semibold text-brand-green"><i class="fa-solid fa-user-check"></i> عثمان طارق (Agent)</span>
+                                <span>20 Nov 2026</span>
+                            </div>
+                            <h3 class="font-bold text-lg text-brand-black" data-i18n="d3_title">مدینہ زیارات: مسجد قبا، احد اور تاریخی مقامات</h3>
+                            <p class="text-sm text-gray-600 line-clamp-2" data-i18n="d3_excerpt">ہمارے گائیڈڈ زیارات ٹور کی تفصیلات، رش سے بچنے کے اوقات اور فیملی کے لیے اہم احتیاطی تدابیر۔</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-gray-200">
+                            <span class="text-xs font-bold text-brand-black"><i class="fa-solid fa-star text-brand-green"></i> 5.0 / 5</span>
+                            <button onclick="openDiaryModal(2)" class="text-sm font-bold text-brand-green hover:underline cursor-pointer" data-i18n="read_more">مکمل رپورٹ پڑھیں</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. QUICK 3-FIELD BOOKING CONSULTATION FORM -->
+async function saveLeadToSupabase(leadData) {
+  const { data, error } = await supabaseClient
+    .from('leads')
+    .insert([{
+      name: leadData.name,
+      phone: leadData.phone,
+      email: leadData.email || '',
+      service_type: leadData.service_type, // 'Umrah Package', 'Business Tour', etc.
+      details: leadData.details || '',
+      estimated_pkr: Number(leadData.estimated_pkr) || 0,
+      status: 'New'
+    }]);
+
+  if (error) {
+    console.error('Supabase Error:', error.message);
+    alert('Data save nahi ho saka: ' + error.message);
+  } else {
+    console.log('Lead saved!', data);
+    // Yahan apna existing success message show karein
+  }
+}
+    <section id="consultation" class="py-16 sm:py-24 bg-brand-light">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl border-2 border-brand-black shadow-xl p-8 sm:p-10 space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="inline-block px-3 py-1 rounded-full bg-brand-green/10 text-brand-green text-xs font-bold" data-i18n="form_badge">مفت کنسلٹیشن</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-black" data-i18n="form_title">فوری رابطہ اور بکنگ رہنمائی</h2>
+                    <p class="text-gray-600 text-sm" data-i18n="form_subtitle">صرف تین معلومات درج کریں، ہمارے ٹریول اسپیشلسٹ آپ سے واٹس ایپ پر رابطہ کریں گے۔</p>
+                </div>
+
+                <form id="consultationForm" onsubmit="submitConsultation(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-brand-black mb-1.5" data-i18n="f_name">آپ کا نام</label>
+                        <input type="text" id="leadName" required placeholder="مثال: محمد علی" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-brand-black mb-1.5" data-i18n="f_phone">واٹس ایپ نمبر</label>
+                        <input type="tel" id="leadPhone" required placeholder="0300-1234567" class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-brand-black mb-1.5" data-i18n="f_month">متوقع ماہِ سفر</label>
+                        <select id="leadMonth" required class="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-green focus:outline-none text-sm bg-white">
+                            <option value="January 2027">جنوری 2027</option>
+                            <option value="February 2027 (Ramadan)">فروری 2027 (رمضان)</option>
+                            <option value="March 2027 (Shawwal)">مارچ 2027 (شوال)</option>
+                            <option value="April 2027">اپریل 2027</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-green hover:bg-brand-greenHover text-white font-bold py-4 rounded-xl shadow-lg transition cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span data-i18n="f_submit">مفت کال بیک کی درخواست بھیجیں</span>
+                    </button>
+                </form>
+
+                <!-- Confirmation Box (Replaces alert()) -->
+                <div id="formSuccess" class="hidden p-5 rounded-2xl bg-brand-green/10 border-2 border-brand-green text-center space-y-2">
+                    <i class="fa-solid fa-circle-check text-3xl text-brand-green"></i>
+                    <h4 class="font-bold text-brand-black text-lg" data-i18n="f_success_title">شکریہ! آپ کی درخواست موصول ہو گئی ہے</h4>
+                    <p class="text-sm text-gray-700" data-i18n="f_success_desc">ہمارے ٹریول ایجنٹ جلد ہی آپ کے واٹس ایپ نمبر پر رابطہ کریں گے۔</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER (Black Footer with Trust Badges & Contact Info) -->
+    <footer class="bg-brand-black text-white pt-14 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-green flex items-center justify-center font-bold text-lg">NW</div>
+                        <span class="font-extrabold text-lg">Noshirwan World Travels and Tours</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed" data-i18n="footer_about">پاکستان اور سعودی عرب میں عمرہ، بزنس ٹورز اور وزٹ ویزا کے لیے ایک قابلِ اعتماد اور شفاف ٹریول پارٹنر۔</p>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-green-400 text-sm uppercase tracking-wider" data-i18n="footer_trust">اعتماد اور منظوری</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold">
+                            <i class="fa-solid fa-certificate text-green-400"></i> DTS Licensed
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold">
+                            <i class="fa-solid fa-headset text-green-400"></i> 24/7 Makkah & Madinah Support
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-2 text-sm text-gray-300">
+                    <h4 class="font-bold text-green-400 text-sm uppercase tracking-wider mb-3" data-i18n="footer_contact">رابطہ کی معلومات</h4>
+                    <p><i class="fa-solid fa-phone text-green-400 w-5"></i> +92 300 1234567</p>
+                    <p><i class="fa-solid fa-envelope text-green-400 w-5"></i> info@noshirwanworldtravels.pk</p>
+                    <p><i class="fa-solid fa-location-dot text-green-400 w-5"></i> Gujar Khan / Rawalpindi, Pakistan</p>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-gray-500">
+                © 2027 Noshirwan World Travels and Tours. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- DIARY MODAL -->
+    <div id="diaryModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white text-brand-black rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-4 relative border-2 border-brand-green">
+            <button onclick="closeDiaryModal()" class="absolute top-4 left-4 ltr:left-auto ltr:right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-brand-black hover:text-white flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-xs font-bold text-brand-green" id="modalAgent"></div>
+            <h3 class="text-2xl font-extrabold" id="modalTitle"></h3>
+            <p class="text-sm text-gray-700 leading-relaxed" id="modalBody"></p>
+            <div class="pt-4 border-t border-gray-200 flex justify-end">
+                <button onclick="closeDiaryModal()" class="px-5 py-2.5 rounded-xl bg-brand-black text-white font-bold text-sm hover:bg-brand-green transition cursor-pointer">بند کریں / Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Application State
+        const state = {
+            lang: 'ur',
+            step: 1,
+            duration: 10,
+            adults: 2,
+            children: 0,
+            hotel: 'standard', // economy, standard, luxury
+            room: 'quad',      // sharing, quad, triple, double
+            transport: 'bus',  // bus, sedan, gmc
+        };
+
+        // Pricing Constants (PKR)
+        const hotelRatesPerNight = { economy: 12000, standard: 22000, luxury: 45000 };
+        const roomMultiplier = { sharing: 0.7, quad: 1.0, triple: 1.25, double: 1.65 };
+        const transportRates = { bus: 8000, sedan: 35000, gmc: 75000 };
+        const ziyaratRatePerPerson = 6500;
+        const visaRatePerPerson = 48000;
+        const insuranceRatePerPerson = 5500;
+        const simRatePerPerson = 4000;
+        const mealsRatePerDayPerPerson = 3500;
+
+        // Translations
+        const i18n = {
+            ur: {
+                tagline: 'اعتماد اور تجربے کا سفر',
+                nav_home: 'ہوم',
+                nav_builder: 'عمرہ بلڈر',
+                nav_business: 'بزنس ٹورز',
+                nav_diaries: 'ایجنٹ ڈائریز',
+                nav_about: 'مشاورت / رابطہ',
+                whatsapp_btn: 'واٹس ایپ مشاورت',
+                hero_badge: 'ایجنٹ ویریفائیڈ عمرہ، بزنس ٹورز اور وزٹ ویزے',
+                hero_title: 'صرف ٹکٹ نہیں، ایک <span class="text-green-400">مکمل اور مستند</span> سفر کا تجربہ',
+                hero_subtitle: 'Noshirwan World Travels and Tours کے ٹریول ایجنٹس خود حرمین کے ہوٹلز، ٹرانسپورٹ اور زیارات کا معائنہ کر کے آپ کے لیے بہترین پیکیج تیار کرتے ہیں۔ شفاف قیمتیں، مکمل ریکارڈ اور 24/7 آن گراؤنڈ سپورٹ۔',
+                hero_cta_1: 'اپنا عمرہ پیکیج بنائیں',
+                hero_cta_2: 'مفت کنسلٹیشن بک کریں',
+                stat_1: 'مطمئن زائرین',
+                stat_2: 'ویریفائیڈ ہوٹلز',
+                stat_3: 'سعودی سپورٹ',
+                builder_badge: 'کسٹم پیکیج بلڈر',
+                builder_title: 'اپنا عمرہ پیکیج خود تیار کریں',
+                builder_subtitle: 'اپنے بجٹ اور سہولت کے مطابق دن، ہوٹل، ٹرانسپورٹ اور ایڈ-آنز منتخب کریں۔ لائیو تخمینہ فوری دیکھیں اور واٹس ایپ پر کوٹیشن حاصل کریں۔',
+                step1_label: 'سفر اور افراد',
+                step2_label: 'ہوٹل اور کمرہ',
+                step3_label: 'ٹرانسپورٹ',
+                step4_label: 'ایڈ-آنز',
+                btn_prev: 'پچھلا مرحلہ',
+                btn_next: 'اگلا مرحلہ',
+                summary_title: 'پیکیج کا خلاصہ',
+                share_wa_btn: 'واٹس ایپ پر کوٹیشن حاصل کریں',
+                biz_badge: 'کارپوریٹ اور وزٹس',
+                biz_title: 'بزنس ٹورز اور انٹرنیشنل وزٹ ویزے',
+                biz_subtitle: 'صرف عمرہ ہی نہیں، Noshirwan World Travels and Tours آپ کے کارپوریٹ وفود، ایکسپو ٹورز اور فیملی وزٹس کا بھی مکمل انتظام کرتا ہے۔',
+                biz_c1_title: 'کارپوریٹ اور بزنس ٹورز',
+                biz_c1_desc: 'دبئی، ترکی، سعودی عرب اور چین کے لیے تجارتی نمائشوں، میٹنگز اور وفود کے لیے ویزا، فلائٹ اور ہوٹل کا مکمل بندوبست۔',
+                biz_c2_title: 'فیملی اور وزٹ ویزا کنسلٹنسی',
+                biz_c2_desc: 'دستاویزات کی درست تیاری، انٹرویو گائیڈنس اور بروقت پراسیسنگ کے ساتھ وزٹ ویزا کی شفاف سروسز۔',
+                biz_c3_title: 'ایئر ٹکٹنگ اور ہوٹل بکنگ',
+                biz_c3_desc: 'دنیا بھر کی معروف ایئرلائنز کی مناسب ترین ٹکٹیں اور تصدیق شدہ ہوٹل بکنگ 24/7 سپورٹ کے ساتھ۔',
+                diary_badge: 'ایجنٹ فیلڈ رپورٹس',
+                diary_title: 'ایجنٹ ڈائریز — حقیقی تجربات',
+                diary_subtitle: 'ہمارے ٹریول اسپیشلسٹ خود سفر کر کے ہوٹلوں، ٹرانسپورٹ اور زیارات کا معائنہ کرتے ہیں اور اپنی رپورٹس یہاں شیئر کرتے ہیں۔',
+                read_more: 'مکمل رپورٹ پڑھیں',
+                form_badge: 'مفت کنسلٹیشن',
+                form_title: 'فوری رابطہ اور بکنگ رہنمائی',
+                form_subtitle: 'صرف تین معلومات درج کریں، ہمارے ٹریول اسپیشلسٹ آپ سے واٹس ایپ پر رابطہ کریں گے۔',
+                f_submit: 'مفت کال بیک کی درخواست بھیجیں',
+                f_success_title: 'شکریہ! آپ کی درخواست موصول ہو گئی ہے',
+                f_success_desc: 'ہمارے ٹریول ایجنٹ جلد ہی آپ کے واٹس ایپ نمبر پر رابطہ کریں گے۔',
+            },
+            en: {
+                tagline: 'Trusted & Verified Travel',
+                nav_home: 'Home',
+                nav_builder: 'Umrah Builder',
+                nav_business: 'Business Tours',
+                nav_diaries: 'Agent Diaries',
+                nav_about: 'Consultation',
+                whatsapp_btn: 'WhatsApp Consultation',
+                hero_badge: 'Agent-Verified Umrah, Business Tours & Visit Visas',
+                hero_title: 'Not Just Tickets, A <span class="text-green-400">Complete & Verified</span> Travel Experience',
+                hero_subtitle: 'Noshirwan World Travels and Tours agents personally inspect hotels, transport, and Ziyarat routes in Makkah & Madinah to craft reliable packages with transparent PKR pricing and 24/7 ground support.',
+                hero_cta_1: 'Build Your Umrah Package',
+                hero_cta_2: 'Book Free Consultation',
+                stat_1: 'Happy Pilgrims',
+                stat_2: 'Verified Hotels',
+                stat_3: 'Saudi Support',
+                builder_badge: 'Custom Package Builder',
+                builder_title: 'Build Your Own Umrah Package',
+                builder_subtitle: 'Customize days, hotels, transport, and add-ons to fit your budget. View live PKR estimates and share your quote on WhatsApp in one click.',
+                step1_label: 'Travel & Guests',
+                step2_label: 'Hotel & Room',
+                step3_label: 'Transport',
+                step4_label: 'Add-ons',
+                btn_prev: 'Previous Step',
+                btn_next: 'Next Step',
+                summary_title: 'Live Package Summary',
+                share_wa_btn: 'Share Quotation on WhatsApp',
+                biz_badge: 'Corporate & Visits',
+                biz_title: 'Business Tours & International Visit Visas',
+                biz_subtitle: 'Beyond Umrah, Noshirwan World Travels and Tours manages corporate delegations, expo tours, and family visit visas worldwide.',
+                biz_c1_title: 'Corporate & Business Tours',
+                biz_c1_desc: 'End-to-end visa, flight, and hotel arrangements for trade expos, meetings, and delegations to Dubai, Turkey, KSA, and China.',
+                biz_c2_title: 'Family & Visit Visa Consultancy',
+                biz_c2_desc: 'Transparent visit visa services with proper documentation, interview guidance, and timely processing.',
+                biz_c3_title: 'Air Ticketing & Hotel Booking',
+                biz_c3_desc: 'Competitive fares on leading global airlines and verified hotel bookings backed by 24/7 support.',
+                diary_badge: 'Agent Field Reports',
+                diary_title: 'Agent Diaries — Real Experiences',
+                diary_subtitle: 'Our travel specialists travel on-ground to review hotels, transport, and Ziyarat routes so you book with total confidence.',
+                read_more: 'Read Full Report',
+                form_badge: 'Free Consultation',
+                form_title: 'Quick Booking Consultation',
+                form_subtitle: 'Enter 3 simple details and our travel specialist will reach out on WhatsApp.',
+                f_submit: 'Request Free Callback',
+                f_success_title: 'Thank You! Request Received',
+                f_success_desc: 'Our travel specialist will contact you on WhatsApp shortly.',
+            }
+        };
+
+        // Agent Diaries Full Content
+        const diariesData = [
+            {
+                agent: 'احمد رضا (Senior Umrah Agent) • 15 Dec 2026',
+                title: 'مکہ کلاک ٹاور بمقابلہ ابراہیم الخلیل روڈ ہوٹلز',
+                body: 'اس دورے کے دوران ہم نے مکہ مکرمہ میں کلاک ٹاور کے فائیو اسٹار ہوٹلز اور ابراہیم الخلیل روڈ پر واقع 3 و 4 اسٹار ہوٹلز کا معائنہ کیا۔ بزرگ شہریوں اور چھوٹے بچوں والی فیملیز کے لیے زیرو میٹر ہوٹلز بہترین ہیں، جبکہ بجٹ کے لحاظ سے ابراہیم الخلیل روڈ پر 400 میٹر کے فاصلے والے صاف ستھرے ہوٹلز بہترین قیمت فراہم کرتے ہیں۔'
+            },
+            {
+                agent: 'بلال خان (Operations Lead) • 02 Dec 2026',
+                title: 'جدہ سے مدینہ: حرمین ٹرین بمقابلہ پرائیویٹ GMC',
+                body: 'اگر آپ کے پاس 4 سے زیادہ بیگز ہیں اور فیملی بڑی ہے تو پرائیویٹ GMC یا ہائی ایس وین زیادہ آرام دہ اور ڈور ٹو ڈور سہولت دیتی ہے۔ تاہم جوڑے یا کم سامان والے مسافر حرمین ہائی اسپیڈ ٹرین کے ذریعے صرف 2 گھنٹے میں مدینہ پہنچ سکتے ہیں۔'
+            },
+            {
+                agent: 'عثمان طارق (Ziyarat Specialist) • 20 Nov 2026',
+                title: 'مدینہ زیارات: مسجد قبا، احد اور تاریخی مقامات',
+                body: 'مدینہ منورہ میں زیارات کا بہترین وقت فجر کے فوراً بعد ہے۔ ہماری گائیڈڈ ٹیم آپ کو مسجد قبا، جبلِ احد، مسجد قبلتین اور سبعہ مساجد کا مستند تاریخی پس منظر بتاتے ہوئے سیر کرواتی ہے، اور رش سے بچنے کا پورا خیال رکھتی ہے۔'
+            }
+        ];
+
+        // Toggle RTL Urdu / English
+        function toggleLanguage() {
+            state.lang = state.lang === 'ur' ? 'en' : 'ur';
+            const html = document.documentElement;
+            html.lang = state.lang;
+            html.dir = state.lang === 'ur' ? 'rtl' : 'ltr';
+            document.getElementById('langLabel').textContent = state.lang === 'ur' ? 'English' : 'اردو';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[state.lang][key]) {
+                    el.innerHTML = i18n[state.lang][key];
+                }
+            });
+            updateSummary();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // Step Navigation
+        function goToStep(stepNum) {
+            state.step = stepNum;
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`stepContent${i}`).classList.toggle('hidden', i !== stepNum);
+                const tab = document.getElementById(`stepTab${i}`);
+                if (i === stepNum) {
+                    tab.className = 'step-tab flex flex-col items-center p-3 rounded-xl border-2 border-brand-green bg-brand-green/5 text-brand-green font-bold transition cursor-pointer';
+                } else {
+                    tab.className = 'step-tab flex flex-col items-center p-3 rounded-xl border-2 border-gray-200 bg-white text-gray-500 font-semibold transition cursor-pointer hover:border-brand-black';
+                }
+            }
+            document.getElementById('prevStepBtn').disabled = stepNum === 1;
+            document.getElementById('nextStepBtn').textContent = stepNum === 4
+                ? (state.lang === 'ur' ? 'واٹس ایپ کوٹیشن' : 'Get WhatsApp Quote')
+                : i18n[state.lang].btn_next;
+        }
+
+        function nextStep() {
+            if (state.step < 4) goToStep(state.step + 1);
+            else shareOnWhatsApp();
+        }
+
+        function prevStep() {
+            if (state.step > 1) goToStep(state.step - 1);
+        }
+
+        // Builder Selection Helpers
+        function selectDuration(days) {
+            state.duration = days;
+            document.querySelectorAll('.dur-btn').forEach(btn => {
+                const isSelected = parseInt(btn.dataset.duration) === days;
+                btn.className = isSelected
+                    ? 'dur-btn p-4 rounded-xl border-2 border-brand-green bg-brand-green/5 text-brand-green text-center font-bold transition cursor-pointer'
+                    : 'dur-btn p-4 rounded-xl border-2 border-gray-200 hover:border-brand-green text-center font-bold transition cursor-pointer';
+            });
+            updateSummary();
+        }
+
+        function changeCount(type, delta) {
+            if (type === 'adults') {
+                state.adults = Math.max(1, state.adults + delta);
+                document.getElementById('adultsCount').textContent = state.adults;
+            } else {
+                state.children = Math.max(0, state.children + delta);
+                document.getElementById('childrenCount').textContent = state.children;
+            }
+            updateSummary();
+        }
+
+        function selectHotel(tier) {
+            state.hotel = tier;
+            document.querySelectorAll('.hotel-btn').forEach(btn => {
+                const isSelected = btn.dataset.hotel === tier;
+                btn.className = isSelected
+                    ? 'hotel-btn p-5 rounded-xl border-2 border-brand-green bg-brand-green/5 text-start transition cursor-pointer'
+                    : 'hotel-btn p-5 rounded-xl border-2 border-gray-200 text-start transition cursor-pointer hover:border-brand-green';
+            });
+            updateSummary();
+        }
+
+        function selectRoom(room) {
+            state.room = room;
+            document.querySelectorAll('.room-btn').forEach(btn => {
+                const isSelected = btn.dataset.room === room;
+                btn.className = isSelected
+                    ? 'room-btn p-3.5 rounded-xl border-2 border-brand-green bg-brand-green/5 text-brand-green font-bold text-sm transition cursor-pointer'
+                    : 'room-btn p-3.5 rounded-xl border-2 border-gray-200 font-bold text-sm transition cursor-pointer';
+            });
+            updateSummary();
+        }
+
+        function selectTransport(trans) {
+            state.transport = trans;
+            document.querySelectorAll('.trans-btn').forEach(btn => {
+                const isSelected = btn.dataset.transport === trans;
+                btn.className = isSelected
+                    ? 'trans-btn p-5 rounded-xl border-2 border-brand-green bg-brand-green/5 text-start transition cursor-pointer'
+                    : 'trans-btn p-5 rounded-xl border-2 border-gray-200 text-start transition cursor-pointer hover:border-brand-green';
+            });
+            updateSummary();
+        }
+
+        // Calculate Total & Update Live Summary
+        function updateSummary() {
+            const totalPeople = state.adults + state.children;
+            const effectiveGuests = state.adults + (state.children * 0.65);
+
+            // Hotel cost
+            const hotelTotal = hotelRatesPerNight[state.hotel] * roomMultiplier[state.room] * state.duration * Math.ceil(effectiveGuests / 2);
+
+            // Transport cost
+            const transportTotal = state.transport === 'bus'
+                ? transportRates.bus * totalPeople
+                : transportRates[state.transport];
+
+            // Ziyarat & Add-ons
+            const ziyarat = document.getElementById('ziyaratToggle').checked;
+            const visa = document.getElementById('addonVisa').checked;
+            const insurance = document.getElementById('addonInsurance').checked;
+            const sim = document.getElementById('addonSim').checked;
+            const meals = document.getElementById('addonMeals').checked;
+
+            let addonsTotal = 0;
+            const addonNames = [];
+            if (ziyarat) { addonsTotal += ziyaratRatePerPerson * totalPeople; addonNames.push('زیارات'); }
+            if (visa) { addonsTotal += visaRatePerPerson * totalPeople; addonNames.push('ویزا'); }
+            if (insurance) { addonsTotal += insuranceRatePerPerson * totalPeople; addonNames.push('انشورنس'); }
+            if (sim) { addonsTotal += simRatePerPerson * totalPeople; addonNames.push('سم کارڈ'); }
+            if (meals) { addonsTotal += mealsRatePerDayPerPerson * state.duration * totalPeople; addonNames.push('کھانا'); }
+
+            const grandTotal = Math.round(hotelTotal + transportTotal + addonsTotal);
+
+            // Update DOM
+            document.getElementById('sumDuration').textContent = `${state.duration} ${state.lang === 'ur' ? 'دن' : 'Days'}`;
+            document.getElementById('sumTravelers').textContent = `${state.adults} ${state.lang === 'ur' ? 'بالغ' : 'Adults'}, ${state.children} ${state.lang === 'ur' ? 'بچے' : 'Children'}`;
+            document.getElementById('sumHotel').textContent = `${state.hotel.toUpperCase()} (${state.room})`;
+            document.getElementById('sumTransport').textContent = state.transport.toUpperCase();
+            document.getElementById('sumAddons').textContent = addonNames.length ? addonNames.join(' + ') : 'None';
+            document.getElementById('sumTotalPrice').textContent = `PKR ${grandTotal.toLocaleString()}`;
+
+            return grandTotal;
+        }
+
+        // Share Formatted Quotation to WhatsApp
+        function shareOnWhatsApp() {
+            const total = updateSummary();
+            const message = `Assalam o Alaikum Noshirwan World Travels and Tours!\n\nI created a Custom Umrah Package:\n- Duration: ${state.duration} Days\n- Travelers: ${state.adults} Adults, ${state.children} Children\n- Hotel: ${state.hotel.toUpperCase()} (${state.room} room)\n- Transport: ${state.transport.toUpperCase()}\n- Estimated Total: PKR ${total.toLocaleString()}\n\nPlease share the final quotation & flight options.`;
+            window.open(`https://wa.me/923001234567?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Diary Modal Controls
+        function openDiaryModal(idx) {
+            const d = diariesData[idx];
+            document.getElementById('modalAgent').textContent = d.agent;
+            document.getElementById('modalTitle').textContent = d.title;
+            document.getElementById('modalBody').textContent = d.body;
+            document.getElementById('diaryModal').classList.remove('hidden');
+        }
+
+        function closeDiaryModal() {
+            document.getElementById('diaryModal').classList.add('hidden');
+        }
+
+        // Consultation Form Submit
+        function submitConsultation(e) {
+            e.preventDefault();
+            document.getElementById('consultationForm').classList.add('hidden');
+            document.getElementById('formSuccess').classList.remove('hidden');
+        }
+
+        // Initialize summary on load
+        window.onload = function () {
+            updateSummary();
+        };
+    </script>
+</body>
+</html>
